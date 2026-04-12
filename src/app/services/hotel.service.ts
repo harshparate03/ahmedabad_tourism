@@ -49,7 +49,8 @@ const HOTELS: Hotel[] = [
     rating: 4.5,
     location: 'Satellite / SG Highway node',
     amenities: ['Outdoor pool', '24h fitness', 'All-day dining', 'Meeting rooms'],
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Courtyard_Marriott.JPG',
+    imageUrl: 'hotels/courtyard-marriott.png',
+    imageAlt: 'Courtyard by Marriott Ahmedabad exterior',
     description:
       'International upper-upscale brand suited to business travellers needing predictable Marriott standards, express highway access, and airport connectivity.',
     whyTravelersPick:
