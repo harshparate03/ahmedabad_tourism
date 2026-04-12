@@ -1,0 +1,31 @@
+<section class="dash card">
+  <h2>Dashboard summary</h2>
+  <p class="muted">Uses <code>forkJoin</code> to aggregate static datasets from multiple Angular services.</p>
+
+  @if (error()) {
+    <p class="warn">{{ error() }}</p>
+  }
+
+  @if (!loaded()) {
+    <p>Loading…</p>
+  } @else {
+    <div class="stats">
+      <div class="stat">
+        <div class="k">{{ totals().places }}</div>
+        <div class="v">Tourist places</div>
+      </div>
+      <div class="stat">
+        <div class="k">{{ totals().hotels }}</div>
+        <div class="v">Hotels</div>
+      </div>
+      <div class="stat">
+        <div class="k">{{ totals().foods }}</div>
+        <div class="v">Food highlights</div>
+      </div>
+      <div class="stat">
+        <div class="k">{{ totals().restaurants }}</div>
+        <div class="v">Restaurants</div>
+      </div>
+    </div>
+  }
+</section>

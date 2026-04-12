@@ -1,0 +1,10 @@
+<article class="card food">
+  <div class="media">
+    <img [src]="item.imageUrl" [alt]="item.imageAlt || item.name" loading="lazy" />
+  </div>
+  <div class="body">
+    <h3 class="title">{{ item.name }}</h3>
+    <p class="muted">{{ item.description }}</p>
+    <p class="where"><strong>Where to try:</strong> {{ item.whereToTry }}</p>
+  </div>
+</article>

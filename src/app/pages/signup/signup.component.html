@@ -1,0 +1,57 @@
+<div class="page narrow">
+  <h1>Create account</h1>
+  <p class="muted">Reactive form + custom validator for password strength.</p>
+
+  <section class="card panel">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="nm">Full name</label>
+        <input id="nm" formControlName="name" />
+        @if (submitted && form.controls.name.invalid) {
+          <div class="field-error">Name is required.</div>
+        }
+      </div>
+      <div class="field">
+        <label for="em">Email</label>
+        <input id="em" type="email" formControlName="email" />
+        @if (submitted && form.controls.email.invalid) {
+          <div class="field-error">Valid email is required.</div>
+        }
+      </div>
+      <div class="field">
+        <label for="ph">Phone</label>
+        <input id="ph" formControlName="phone" />
+        @if (submitted && form.controls.phone.invalid) {
+          <div class="field-error">Enter a realistic phone number.</div>
+        }
+      </div>
+      <div class="field">
+        <label for="ad">Address</label>
+        <textarea id="ad" rows="3" formControlName="address"></textarea>
+        @if (submitted && form.controls.address.invalid) {
+          <div class="field-error">Address is required.</div>
+        }
+      </div>
+      <div class="field">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" formControlName="password" />
+        @if (submitted && form.controls.password.errors?.['passwordStrength']) {
+          <div class="field-error">Password must include uppercase, a number, and a special character.</div>
+        } @else if (submitted && form.controls.password.invalid) {
+          <div class="field-error">Password must be at least 8 characters.</div>
+        }
+      </div>
+      <div class="field">
+        <label for="cp">Confirm password</label>
+        <input id="cp" type="password" formControlName="confirm" />
+      </div>
+
+      @if (serverError) {
+        <div class="field-error">{{ serverError }}</div>
+      }
+
+      <button class="btn btn-primary" type="submit">Sign up</button>
+      <a routerLink="/login" class="muted link">Already have an account?</a>
+    </form>
+  </section>
+</div>

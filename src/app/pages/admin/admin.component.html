@@ -1,0 +1,78 @@
+<div class="page">
+  <h1>Admin dashboard</h1>
+  <p class="muted">Protected by <code>authGuard</code> — only authenticated users can view this page.</p>
+
+  <app-dashboard />
+
+  @if (users.currentUser(); as u) {
+    <section class="card panel">
+      <h2>User profile (interpolation + two-way binding)</h2>
+      <p>
+        Signed in as <strong>{{ u.name }}</strong> (<span>{{ u.email }}</span>) — abbrev:
+        <strong>{{ u.name | abbreviateName }}</strong>
+      </p>
+      <div class="avatar">
+        <img [src]="u.photoUrl" alt="Profile photo" />
+      </div>
+
+      <div class="field">
+        <label for="pn">Display name</label>
+        <input id="pn" name="profileName" [(ngModel)]="profileDraft.name" />
+      </div>
+      <div class="field">
+        <label for="ph">Phone</label>
+        <input id="ph" name="profilePhone" [(ngModel)]="profileDraft.phone" />
+      </div>
+      <div class="field">
+        <label for="ad">Address</label>
+        <textarea id="ad" name="profileAddress" rows="3" [(ngModel)]="profileDraft.address"></textarea>
+      </div>
+
+      <button type="button" class="btn btn-primary" (click)="saveProfile()">Save profile</button>
+      @if (saved) {
+        <span class="ok">Saved locally (localStorage).</span>
+      }
+    </section>
+  }
+
+  <section class="card panel">
+    <div class="row">
+      <h2>Student showcase</h2>
+      <button type="button" class="btn btn-ghost" (click)="showStudents = !showStudents">
+        {{ showStudents ? 'Hide' : 'Show' }} students
+      </button>
+    </div>
+
+    @if (showStudents) {
+      <div class="grid cols-3">
+        @for (s of students; track s.id) {
+          <app-student-card [student]="s" />
+        }
+      </div>
+    } @else {
+      <p class="muted">Student list hidden — toggle uses <code>*ngIf</code>.</p>
+    }
+  </section>
+
+  <section class="card panel">
+    <h2>Sample products (<code>Product</code> interface)</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products; track p.id) {
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>{{ p.price | currency : 'INR' : 'symbol-narrow' : '1.0-0' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

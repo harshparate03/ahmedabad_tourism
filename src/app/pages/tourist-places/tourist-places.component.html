@@ -1,0 +1,49 @@
+<div class="page">
+  <header class="head">
+    <div>
+      <h1>Tourist places</h1>
+      <p class="muted">
+        Attractions are grouped by theme. Each card and detail page lists <strong>timings, fees, and booking</strong> in
+        a dedicated block — always double-check live notices before you travel.
+      </p>
+    </div>
+    <button type="button" class="btn btn-ghost" (click)="showFilters = !showFilters">
+      {{ showFilters ? 'Hide' : 'Show' }} search
+    </button>
+  </header>
+
+  @if (showFilters) {
+    <section class="card panel">
+      <div class="field">
+        <label for="q">Search</label>
+        <input
+          id="q"
+          name="q"
+          [(ngModel)]="query"
+          (ngModelChange)="applyFilters()"
+          placeholder='Try "stepwell", "museum", or "riverfront"'
+        />
+      </div>
+      <div class="field">
+        <label for="cat">Category</label>
+        <select id="cat" name="cat" [(ngModel)]="category" (ngModelChange)="applyFilters()">
+          @for (c of categoryOptions; track c.id) {
+            <option [ngValue]="c.id">{{ c.label }}</option>
+          }
+        </select>
+      </div>
+    </section>
+  }
+
+  <div class="grid cols-3">
+    @for (p of places; track p.id) {
+      <app-place-card
+        [place]="p"
+        [isFavorite]="isFavorite(p.id)"
+        (favoriteToggle)="toggleFavorite($event)"
+      />
+    } @empty {
+      <p>No matches.</p>
+    }
+  </div>
+</div>

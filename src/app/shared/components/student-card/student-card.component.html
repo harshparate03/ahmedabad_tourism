@@ -1,0 +1,13 @@
+<article class="card student">
+  <div class="top">
+    <div>
+      <div class="name">{{ student.name }}</div>
+      <div class="abbr">Abbrev: {{ student.name | abbreviateName }}</div>
+    </div>
+    <div class="marks" [ngClass]="{ strong: student.marks >= 75 }">{{ student.marks }}</div>
+  </div>
+  <div class="meta">
+    <span class="pill">{{ student.course }}</span>
+    <span class="pill soft">{{ student.gradeLabel() }}</span>
+  </div>
+</article>

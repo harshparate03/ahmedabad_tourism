@@ -1,0 +1,43 @@
+<section class="hero card">
+  <div class="hero-media">
+    @for (s of slides; track $index) {
+      <img [src]="s.image" [alt]="s.title" [class.show]="$index === active" />
+    }
+    <div class="hero-overlay">
+      <div>
+        <p class="kicker">College Angular project</p>
+        <h1>{{ slides[active].title }}</h1>
+        <p class="lead">{{ slides[active].subtitle }}</p>
+        <div class="cta">
+          <a class="btn btn-primary" routerLink="/places">Explore places</a>
+          <a class="btn btn-ghost" routerLink="/food">Food guide</a>
+        </div>
+      </div>
+      <div class="pager">
+        <button type="button" class="btn btn-ghost" (click)="prev()">Prev</button>
+        <button type="button" class="btn btn-ghost" (click)="next()">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page grid cols-3">
+  <article class="card tile">
+    <h2>Tourist places</h2>
+    <p class="muted">Static datasets + dynamic detail routes.</p>
+    <a routerLink="/places" class="btn btn-primary">Open</a>
+  </article>
+  <article class="card tile">
+    <h2>Hotels</h2>
+    <p class="muted">Filters, currency pipe, and booking events.</p>
+    <a routerLink="/hotels" class="btn btn-primary">Open</a>
+  </article>
+  <article class="card tile">
+    <h2>Live info</h2>
+    <p class="muted">HttpClient + Observables for weather and headlines.</p>
+    <div class="row">
+      <a routerLink="/weather" class="btn btn-ghost">Weather</a>
+      <a routerLink="/news" class="btn btn-ghost">News</a>
+    </div>
+  </article>
+</section>

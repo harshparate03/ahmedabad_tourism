@@ -1,0 +1,163 @@
+<div class="wx-wrap theme-{{ theme }}">
+  <div class="wx-backdrop"></div>
+
+  @if (!data) {
+    <div class="wx-loading"><div class="wx-spinner"></div><span>Loading…</span></div>
+  } @else {
+  <div class="wx-container">
+
+    <!-- SEARCH BAR -->
+    <div class="wx-search-wrap">
+      <button class="wx-gps-btn" (click)="useGPS()" [disabled]="gpsLoading">
+        <span class="wx-gps-icon" [class.spinning]="gpsLoading">{{ gpsLoading ? '' : '📍' }}</span>
+        <span>My Location</span>
+      </button>
+      <div class="wx-search-box">
+        <svg class="wx-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          class="wx-search-input"
+          type="text"
+          placeholder="Search city… Mumbai, Delhi, London"
+          [(ngModel)]="searchQuery"
+          (keydown.enter)="search()"
+        />
+        @if (searchQuery) {
+          <button class="wx-clear-btn" (click)="searchQuery=''">✕</button>
+        }
+        <button class="wx-search-btn" (click)="search()" [disabled]="!searchQuery.trim()">
+          <span class="wx-arrow-icon"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="wx-hero">
+      <div class="wx-hero-left">
+        <div class="wx-location">{{ data!.locationName }}</div>
+        <div class="wx-temp-row">
+          <div class="wx-temp-big">{{ data.temperatureC | number:'1.0-0' }}<sup>°C</sup></div>
+          <div class="wx-hero-icon">
+            <ng-container *ngTemplateOutlet="iconTpl; context:{code: 0, size: 72}"></ng-container>
+          </div>
+        </div>
+        <div class="wx-summary">{{ data.summary }}</div>
+        <div class="wx-meta-row">
+          <span>Precipitation: {{ data!.precipPct }}%</span>
+          <span>Humidity: {{ data!.humidity }}%</span>
+          <span>Wind: {{ data!.windKmh | number:'1.0-0' }} km/h</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOURLY CARD -->
+    <div class="wx-card">
+      <div class="wx-card-header">
+        <span class="wx-day-label">{{ data!.fetchedAt | date:'EEEE, h:mma' }}</span>
+      </div>
+      <div class="wx-tabs">
+        <button class="wx-tab" [class.active]="activeTab==='temperature'" (click)="activeTab='temperature'">Temperature</button>
+        <button class="wx-tab" [class.active]="activeTab==='precipitation'" (click)="activeTab='precipitation'">Precipitation</button>
+        <button class="wx-tab" [class.active]="activeTab==='wind'" (click)="activeTab='wind'">Wind</button>
+      </div>
+      <div class="wx-hourly-scroll">
+        @for (h of data!.hourly; track h.label) {
+          <div class="wx-hour-col">
+            <div class="wx-hour-label">{{ h.label }}</div>
+            <ng-container *ngTemplateOutlet="iconTpl; context:{code: h.code, size: 24}"></ng-container>
+            @if (activeTab === 'temperature') {
+              <div class="wx-hour-val">{{ h.tempC | number:'1.0-0' }}°</div>
+            }
+            @if (activeTab === 'precipitation') {
+              <div class="wx-hour-val">{{ h.precipPct }}%</div>
+            }
+            @if (activeTab === 'wind') {
+              <div class="wx-hour-val">{{ h.windKmh }}<span>km/h</span></div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- 8-DAY FORECAST -->
+    <div class="wx-card">
+      <div class="wx-card-header">8-day forecast</div>
+      <div class="wx-daily-list">
+        @for (d of data!.daily; track d.dayLabel) {
+          <div class="wx-daily-row">
+            <div class="wx-daily-day">{{ d.dayLabel }}</div>
+            <ng-container *ngTemplateOutlet="iconTpl; context:{code: d.code, size: 22}"></ng-container>
+            <div class="wx-daily-summary">{{ d.summary }}</div>
+            <div class="wx-daily-range">
+              <span class="wx-daily-hi">{{ d.high | number:'1.0-0' }}°</span>
+              <div class="wx-daily-bar-wrap">
+                <div class="wx-daily-bar">
+                  <div class="wx-daily-bar-fill"
+                    [style.left.%]="((d.low - data!.dailyLow) / (data!.dailyHigh - data!.dailyLow)) * 100"
+                    [style.right.%]="100 - ((d.high - data!.dailyLow) / (data!.dailyHigh - data!.dailyLow)) * 100">
+                  </div>
+                </div>
+              </div>
+              <span class="wx-daily-lo">{{ d.low | number:'1.0-0' }}°</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+  </div>
+  }
+</div>
+
+<!-- SVG Icon Template -->
+<ng-template #iconTpl let-code="code" let-size="size">
+  @if (wmoIcon(code) === 'clear') {
+    <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="5" fill="#fbbf24"/>
+      <g stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round">
+        <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+        <line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>
+        <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+        <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+      </g>
+    </svg>
+  }
+  @if (wmoIcon(code) === 'mostly-clear') {
+    <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none">
+      <circle cx="10" cy="10" r="4" fill="#fbbf24"/>
+      <path d="M14 14a5 5 0 1 1-9.9 1h9.9z" fill="#e2e8f0"/>
+      <path d="M8 14h10a4 4 0 0 0 0-8 4 4 0 0 0-7.5 2" fill="#e2e8f0"/>
+    </svg>
+  }
+  @if (wmoIcon(code) === 'cloudy') {
+    <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none">
+      <path d="M6 19a4 4 0 0 1 0-8 5 5 0 0 1 9.9-1A4 4 0 0 1 18 18H6z" fill="#94a3b8"/>
+    </svg>
+  }
+  @if (wmoIcon(code) === 'rain') {
+    <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none">
+      <path d="M6 16a4 4 0 0 1 0-8 5 5 0 0 1 9.9-1A4 4 0 0 1 18 15H6z" fill="#64748b"/>
+      <g stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round">
+        <line x1="8" y1="19" x2="7" y2="22"/><line x1="12" y1="19" x2="11" y2="22"/><line x1="16" y1="19" x2="15" y2="22"/>
+      </g>
+    </svg>
+  }
+  @if (wmoIcon(code) === 'storm') {
+    <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none">
+      <path d="M6 15a4 4 0 0 1 0-8 5 5 0 0 1 9.9-1A4 4 0 0 1 18 14H6z" fill="#475569"/>
+      <polygon points="13,15 10,20 12.5,20 9.5,25 16,18 13,18" fill="#fde047"/>
+    </svg>
+  }
+  @if (wmoIcon(code) === 'snow') {
+    <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none">
+      <path d="M6 16a4 4 0 0 1 0-8 5 5 0 0 1 9.9-1A4 4 0 0 1 18 15H6z" fill="#94a3b8"/>
+      <g fill="#bfdbfe"><circle cx="8" cy="20" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="16" cy="20" r="1"/></g>
+    </svg>
+  }
+  @if (wmoIcon(code) === 'fog') {
+    <svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none">
+      <g stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+        <line x1="3" y1="8" x2="21" y2="8"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="3" y1="16" x2="21" y2="16"/>
+      </g>
+    </svg>
+  }
+</ng-template>

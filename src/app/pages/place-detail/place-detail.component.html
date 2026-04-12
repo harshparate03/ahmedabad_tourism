@@ -1,0 +1,82 @@
+<div class="page">
+  <a routerLink="/places" class="back">← Back to places</a>
+
+  @if (notFound) {
+    <p class="warn">Place not found.</p>
+  } @else if (place) {
+    <article class="card detail" [appPlaceClosedHighlight]="!!place.isTemporarilyClosed">
+      <div class="grid cols-2">
+        <div>
+          <img [src]="place.imageUrl" [alt]="place.imageAlt || place.name" />
+          @if (place.imageAlt) {
+            <p class="caption">{{ place.imageAlt }}</p>
+          }
+          @if (place.isTemporarilyClosed) {
+            <p class="warn">Check latest notices — this site may be partially closed for maintenance.</p>
+          }
+        </div>
+        <div class="body">
+          <h1>{{ place.name }}</h1>
+          <p class="catline">{{ categoryLabels[place.placeCategory] }}</p>
+          <p class="muted">{{ place.area }} · {{ place.rating | number : '1.1-1' }}★ editorial</p>
+          <p>{{ place.description }}</p>
+
+          <section class="meta-block">
+            <h2>Admission &amp; visiting</h2>
+            <dl class="admission-dl">
+              <dt>Timings</dt>
+              <dd>{{ place.admission.timings }}</dd>
+              <dt>Entry fees</dt>
+              <dd>{{ place.admission.fees }}</dd>
+              <dt>Booking &amp; tickets</dt>
+              <dd>{{ place.admission.booking }}</dd>
+            </dl>
+            <h2>Best time to visit</h2>
+            <p>{{ place.bestTimeToVisit }}</p>
+            <h2>Practical visitor notes</h2>
+            <p>{{ place.practicalNotes }}</p>
+            @if (place.officialUrl) {
+              <p>
+                <a [href]="place.officialUrl" target="_blank" rel="noopener">Official / authoritative link</a>
+              </p>
+            }
+          </section>
+
+          <div class="tags">
+            @for (t of place.tags; track t) {
+              <span class="tag">{{ t }}</span>
+            }
+          </div>
+          <button type="button" class="btn btn-primary" (click)="toggleFavorite()">
+            {{ isFavorite ? 'Remove from favorites' : 'Add to favorites' }}
+          </button>
+        </div>
+      </div>
+    </article>
+
+    @if (mapEmbedUrl) {
+      <section class="card map">
+        <h2>Map preview</h2>
+        <p class="muted">Approximate location — cross-check pin on Google Maps before navigating.</p>
+        <iframe [src]="mapEmbedUrl" loading="lazy" title="Map"></iframe>
+      </section>
+    }
+
+    <section class="card reviews">
+      <h2>Sample visitor tips</h2>
+      <p class="muted small">Illustrative comments for the student project — not live reviews.</p>
+      <div class="list">
+        @for (r of reviews; track r.id) {
+          <article class="rev">
+            <div class="rev-top">
+              <strong>{{ r.author }}</strong>
+              <span class="stars" [ngClass]="{ great: r.rating >= 5 }">{{ r.rating }}★</span>
+            </div>
+            <div class="date">{{ r.date | date : 'dd/MM/y' }}</div>
+            <p>{{ r.comment }}</p>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</div>

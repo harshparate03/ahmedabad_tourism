@@ -1,0 +1,149 @@
+.grid.cols-2 {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.grid.cols-2 > div:first-child {
+  height: 100%;
+}
+
+.detail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.body {
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+}
+
+.catline {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-2);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.tag {
+  font-size: 0.82rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.warn {
+  color: #b91c1c;
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+
+.caption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.meta-block h2 {
+  font-size: 1rem;
+  margin: 1rem 0 0.35rem;
+}
+
+.meta-block p {
+  margin: 0 0 0.5rem;
+}
+
+.small {
+  font-size: 0.88rem;
+}
+
+.map,
+.reviews {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.map iframe {
+  width: 100%;
+  min-height: 320px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 0.75rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.rev {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem;
+  background: var(--surface-2);
+}
+
+.rev-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0.35rem;
+}
+
+.stars.great {
+  color: #16a34a;
+  font-weight: 900;
+}
+
+.admission-dl {
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 140px) 1fr;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.admission-dl dt {
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.admission-dl dd {
+  margin: 0;
+}

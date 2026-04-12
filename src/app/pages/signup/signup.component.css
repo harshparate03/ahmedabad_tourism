@@ -1,0 +1,16 @@
+.narrow {
+  max-width: 720px;
+}
+
+.panel {
+  padding: 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.link {
+  display: inline-block;
+  margin-left: 0.75rem;
+}

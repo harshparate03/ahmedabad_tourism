@@ -1,0 +1,34 @@
+<div class="page narrow">
+  <h1>Login</h1>
+
+  <section class="card panel">
+
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="em">Email</label>
+        <input id="em" type="email" formControlName="email" />
+        @if (submitted && form.controls.email.invalid) {
+          <div class="field-error">Valid email is required.</div>
+        }
+      </div>
+      <div class="field">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" formControlName="password" />
+        @if (submitted && form.controls.password.invalid) {
+          <div class="field-error">Password must be at least 8 characters.</div>
+        }
+      </div>
+
+      @if (serverError) {
+        <div class="field-error">{{ serverError }}</div>
+      }
+
+      <button class="btn btn-primary" type="submit">Login</button>
+      <a routerLink="/signup" class="muted link">Create an account</a>
+    </form>
+  </section>
+ <p class="hint">
+      Demo account (seeded locally):
+      <strong>demo&#64;amdavad.edu</strong> / <strong>College&#64;123</strong>
+    </p>

@@ -1,0 +1,168 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="news-header">
+    <div>
+      <h1 class="news-title">News Dashboard</h1>
+      <p class="news-sub">Global &rarr; National &rarr; Regional &rarr; Local</p>
+    </div>
+    <span class="today-badge">{{ todayIST }} IST</span>
+  </div>
+
+  <!-- Geo Hierarchy Navigation -->
+  <nav class="geo-tabs">
+    <span class="geo-tabs-label">Browse by scope</span>
+
+    <button class="geo-tab level-0" [class.active]="activeKey === 'All'"
+      [style.--tab-color]="'#6b7280'" (click)="setActive('All')">
+      <span class="tab-icon" style="background:#6b7280">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </span>
+      <span class="tab-text">
+        <span class="tab-name">All News</span>
+        <span class="tab-sub">Everything in one feed</span>
+      </span>
+      <span class="tab-count">{{ sections[0].articles.length + sections[1].articles.length + sections[2].articles.length + sections[3].articles.length }}</span>
+    </button>
+
+    <div class="geo-divider"></div>
+
+    <button class="geo-tab level-1" [class.active]="activeKey === 'Global'"
+      [style.--tab-color]="'#7c3aed'" (click)="setActive('Global')">
+      <span class="tab-icon" style="background:#7c3aed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+      </span>
+      <span class="tab-text">
+        <span class="tab-name">Global</span>
+        <span class="tab-sub">International & worldwide</span>
+      </span>
+      <span class="tab-count">{{ sections[0].articles.length }}</span>
+    </button>
+
+    <button class="geo-tab level-2" [class.active]="activeKey === 'India'"
+      [style.--tab-color]="'#1d4ed8'" (click)="setActive('India')">
+      <span class="tab-icon" style="background:#1d4ed8">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="tab-text">
+        <span class="tab-name">National — India</span>
+        <span class="tab-sub">India-wide stories</span>
+      </span>
+      <span class="tab-count">{{ sections[1].articles.length }}</span>
+    </button>
+
+    <button class="geo-tab level-3" [class.active]="activeKey === 'Gujarat'"
+      [style.--tab-color]="'#16a34a'" (click)="setActive('Gujarat')">
+      <span class="tab-icon" style="background:#16a34a">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </span>
+      <span class="tab-text">
+        <span class="tab-name">Regional — Gujarat</span>
+        <span class="tab-sub">Gujarat state news</span>
+      </span>
+      <span class="tab-count">{{ sections[2].articles.length }}</span>
+    </button>
+
+    <button class="geo-tab level-4" [class.active]="activeKey === 'Ahmedabad'"
+      [style.--tab-color]="'#f97316'" (click)="setActive('Ahmedabad')">
+      <span class="tab-icon" style="background:#f97316">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      </span>
+      <span class="tab-text">
+        <span class="tab-name">Local — Ahmedabad</span>
+        <span class="tab-sub">City news & events</span>
+      </span>
+      <span class="tab-count">{{ sections[3].articles.length }}</span>
+    </button>
+  </nav>
+
+  <!-- Skeleton -->
+  <!-- Content Area -->
+  <div class="news-content">
+  @if (loading) {
+    <div class="skeleton-wrap">
+      @for (s of [1,2,3,4]; track s) {
+        <div class="skeleton-section">
+          <div class="skeleton-heading"></div>
+          <div class="skeleton-grid">
+            @for (c of [1,2,3]; track c) {
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-body">
+                  <div class="sk-line short"></div>
+                  <div class="sk-line"></div>
+                  <div class="sk-line medium"></div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+  } @else if (error) {
+    <p class="warn">{{ error }}</p>
+
+  } @else {
+    @for (section of visibleSections; track section.key) {
+      <section class="geo-section" [style.--sec-color]="section.color">
+
+        <div class="sec-header" [style.--sec-color]="section.color">
+          <div class="sec-title-wrap">
+            <span class="sec-icon-wrap" [style.background]="section.color">
+              @switch (section.key) {
+                @case ('Global') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                }
+                @case ('India') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                }
+                @case ('Gujarat') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                }
+                @case ('Ahmedabad') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+                }
+              }
+            </span>
+            <div>
+              <h2 class="sec-title">{{ section.label }}</h2>
+              <p class="sec-desc">{{ section.description }}</p>
+            </div>
+          </div>
+          <span class="sec-count">{{ section.articles.length }} stories</span>
+        </div>
+
+        @if (!section.articles.length) {
+          <p class="no-news">No recent news in this section.</p>
+        } @else {
+          <div class="news-grid">
+            @for (a of section.articles; track $index) {
+              <article class="news-card">
+                <div class="card-img-wrap">
+                  @if (a.image) {
+                    <img class="card-img" [src]="a.image" [alt]="a.title" />
+                  } @else {
+                    <div class="card-img-placeholder">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48" opacity="0.3"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2z"/><polyline points="17 2 17 8 23 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="11" y2="11"/></svg>
+                    </div>
+                  }
+                  <span class="card-source">{{ a.source }}</span>
+                </div>
+                <div class="card-body">
+                  <span class="card-time">{{ a.publishedIST }} IST</span>
+                  <h3 class="card-title">{{ a.title }}</h3>
+                  <p class="card-snippet">{{ a.snippet }}</p>
+                  <a class="read-btn" [href]="a.link" target="_blank" rel="noopener">
+                    Read Full Article →
+                  </a>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+  }
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<article class="card place" [appPlaceClosedHighlight]="!!place.isTemporarilyClosed">
+  <a class="media" [routerLink]="['/places', place.id]">
+    <img [src]="place.imageUrl" [alt]="place.imageAlt || place.name" loading="lazy" />
+    @if (place.isTemporarilyClosed) {
+      <span class="badge warn">Temporarily closed</span>
+    }
+  </a>
+  <div class="body">
+    <div class="row">
+      <a class="title" [routerLink]="['/places', place.id]">{{ place.name }}</a>
+      <span class="rating" [ngClass]="{ hot: place.rating >= 4.6 }">{{ place.rating | number : '1.1-1' }}★</span>
+    </div>
+    <p class="cat">{{ categoryLabels[place.placeCategory] }}</p>
+    <p class="muted">{{ place.shortDescription }}</p>
+    <p class="admit">
+      <span class="admit-label">Entry</span> {{ place.admission.fees }} ·
+      <span class="admit-label">Hours</span> {{ place.admission.timings }}
+    </p>
+    <p class="when">Best time: {{ place.bestTimeToVisit }}</p>
+    <div class="tags">
+      @for (t of place.tags; track t) {
+        <span class="tag">{{ t }}</span>
+      }
+    </div>
+    <div class="actions">
+      <a class="btn btn-ghost" [routerLink]="['/places', place.id]">Details</a>
+      <button type="button" class="btn btn-primary" (click)="onFavClick($event)">
+        {{ isFavorite ? 'Remove favorite' : 'Add to favorites' }}
+      </button>
+    </div>
+  </div>
+</article>

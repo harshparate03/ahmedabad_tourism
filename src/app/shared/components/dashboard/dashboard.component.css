@@ -1,0 +1,44 @@
+.dash {
+  padding: 1rem;
+}
+
+.muted {
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.warn {
+  color: #b91c1c;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem;
+  background: var(--surface-2);
+}
+
+.k {
+  font-size: 1.75rem;
+  font-weight: 950;
+  color: var(--brand-2);
+}
+
+.v {
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.92rem;
+}

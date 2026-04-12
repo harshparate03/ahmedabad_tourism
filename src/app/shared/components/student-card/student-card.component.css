@@ -1,0 +1,50 @@
+.student {
+  padding: 1rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.name {
+  font-weight: 900;
+}
+
+.abbr {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.marks {
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--brand-2);
+}
+
+.marks.strong {
+  color: #16a34a;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.pill {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.pill.soft {
+  color: var(--muted);
+  font-weight: 700;
+}

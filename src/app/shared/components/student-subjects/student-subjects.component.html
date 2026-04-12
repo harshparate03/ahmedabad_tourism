@@ -1,0 +1,39 @@
+<section class="card panel">
+  <h3>Marks entry (Reactive + FormArray)</h3>
+  <p class="muted">Demonstrates dynamic rows, validators, and typed reactive forms.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div formArrayName="subjects">
+      @for (row of subjects.controls; track $index; let i = $index) {
+        <div class="row" [formGroupName]="i">
+          <div class="field">
+            <label [for]="'subj-' + i">Subject</label>
+            <input [id]="'subj-' + i" type="text" formControlName="name" />
+            @if (submitted && row.get('name')?.invalid) {
+              <div class="field-error">Subject name is required.</div>
+            }
+          </div>
+          <div class="field">
+            <label [for]="'marks-' + i">Marks (0–100)</label>
+            <input [id]="'marks-' + i" type="number" formControlName="marks" />
+            @if (submitted && row.get('marks')?.invalid) {
+              <div class="field-error">Enter valid marks.</div>
+            }
+          </div>
+          <button type="button" class="btn btn-ghost rm" (click)="removeSubject(i)" [disabled]="subjects.length <= 1">
+            Remove
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-ghost" (click)="addSubject()">Add subject</button>
+      <button class="btn btn-primary" type="submit">Save marks</button>
+    </div>
+  </form>
+
+  @if (payload) {
+    <pre class="out">{{ payload | json }}</pre>
+  }
+</section>

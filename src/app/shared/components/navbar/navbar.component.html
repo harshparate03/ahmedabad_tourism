@@ -1,0 +1,44 @@
+<header class="nav">
+  <div class="nav-inner">
+    <a routerLink="/home" class="brand">
+      <span class="brand-mark">Amdavad</span>
+      <span class="brand-sub">Tourism</span>
+    </a>
+
+    <nav class="links" aria-label="Primary">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/places" routerLinkActive="active">Places</a>
+      <a routerLink="/food" routerLinkActive="active">Food</a>
+      <a routerLink="/hotels" routerLinkActive="active">Hotels</a>
+      <a routerLink="/news" routerLinkActive="active">News</a>
+      <a routerLink="/weather" routerLinkActive="active">Weather</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      @if (user.isAuthenticated()) {
+        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      }
+    </nav>
+
+    <div class="actions">
+      <form class="search" (ngSubmit)="runSearch()">
+        <input
+          name="navSearch"
+          [(ngModel)]="searchText"
+          placeholder="Search places, food, hotels…"
+          aria-label="Search"
+        />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+
+      <button type="button" class="btn btn-ghost" (click)="toggleTheme()" title="Toggle theme">
+        Theme
+      </button>
+
+      @if (user.isAuthenticated()) {
+        <button type="button" class="btn btn-ghost" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" class="btn btn-ghost">Login</a>
+        <a routerLink="/signup" class="btn btn-primary">Sign up</a>
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,32 @@
+<article class="card hotel">
+  @if (hotel.imageUrl) {
+    <div class="media">
+      <img [src]="hotel.imageUrl" [alt]="hotel.imageAlt || hotel.name" loading="lazy" />
+    </div>
+  } @else {
+    <div class="media placeholder">
+      <span>{{ hotel.imageAlt || hotel.name }}</span>
+    </div>
+  }
+  <div class="body">
+    <div class="row">
+      <h3 class="title">{{ hotel.name }}</h3>
+      <span class="tier" [ngClass]="hotel.tier">{{ tierLabel(hotel.tier) }}</span>
+    </div>
+    <p class="muted">{{ hotel.location }}</p>
+    <p class="price">
+      Guide from
+      <strong>{{ hotel.pricePerNight | currency : 'INR' : 'symbol-narrow' : '1.0-0' }}</strong>
+      <span class="muted">/ night (filter midpoint)</span>
+    </p>
+    <p class="band">{{ hotel.priceBandLabel }}</p>
+    <p class="why">{{ hotel.whyTravelersPick }}</p>
+    <p class="desc">{{ hotel.description }}</p>
+    <ul class="amenities">
+      @for (a of hotel.amenities; track a) {
+        <li>{{ a }}</li>
+      }
+    </ul>
+    <button type="button" class="btn btn-primary" (click)="book()">Book now</button>
+  </div>
+</article>

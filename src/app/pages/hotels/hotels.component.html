@@ -1,0 +1,44 @@
+<div class="page">
+  <header class="head">
+    <button type="button" class="btn btn-ghost" (click)="showFilters = !showFilters">
+      {{ showFilters ? 'Hide' : 'Show' }} filters
+    </button>
+  </header>
+
+  @if (showFilters) {
+    <section class="card panel">
+      <div class="field">
+        <label for="hq">Search</label>
+        <input id="hq" name="hq" [(ngModel)]="query" (ngModelChange)="apply()" placeholder="Search hotels by name, location, amenity…" />
+      </div>
+      <div class="field">
+        <label for="tier">Category</label>
+        <select id="tier" name="tier" [(ngModel)]="tier" (ngModelChange)="apply()">
+          @for (t of tierOptions; track t.id) {
+            <option [ngValue]="t.id">{{ t.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="bud">Nightly price filter (midpoint)</label>
+        <select id="bud" name="bud" [(ngModel)]="budget" (ngModelChange)="apply()">
+          @for (b of budgetOptions; track b.id) {
+            <option [ngValue]="b.id">{{ b.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="mr">Minimum rating ({{ minRating | number : '1.1-1' }})</label>
+        <input id="mr" type="range" min="3" max="5" step="0.1" name="mr" [(ngModel)]="minRating" (ngModelChange)="apply()" />
+      </div>
+    </section>
+  }
+
+  <div class="grid cols-3">
+    @for (h of filtered; track h.id) {
+      <app-hotel-card [hotel]="h" (bookNow)="book($event)" />
+    } @empty {
+      <p>No hotels match your filters.</p>
+    }
+  </div>
+</div>

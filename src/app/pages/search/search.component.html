@@ -1,0 +1,72 @@
+<div class="page">
+  <h1>Search</h1>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search places, hotels, food, restaurants…"
+      [value]="q"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  @if (q) {
+    <p class="q">Showing results for: <strong>{{ q }}</strong></p>
+  }
+
+  <section class="panel">
+    <h2>Places</h2>
+    <div class="grid">
+      @for (p of places; track p.id) {
+        <app-place-card [place]="p" />
+      } @empty {
+        <p class="muted">No place matches.</p>
+      }
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Hotels</h2>
+    <div class="grid">
+      @for (h of hotels; track h.id) {
+        <app-hotel-card [hotel]="h" />
+      } @empty {
+        <p class="muted">No hotel matches.</p>
+      }
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Food</h2>
+    <div class="grid">
+      @for (f of foods; track f.id) {
+        <app-food-card [item]="f" />
+      } @empty {
+        <p class="muted">No dish matches.</p>
+      }
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Restaurants</h2>
+    <div class="grid">
+      @for (r of restaurants; track r.id) {
+        <article class="card restaurant-card">
+          @if (r.imageUrl) {
+            <div class="media">
+              <img [src]="r.imageUrl" [alt]="r.imageAlt || r.name" loading="lazy" />
+            </div>
+          }
+          <div class="body">
+            <h3 class="title">{{ r.name }}</h3>
+            <p class="muted">{{ r.cuisineType }} · {{ r.area }}</p>
+            <p class="specialty">{{ r.specialty }}</p>
+            <p class="meta">{{ r.rating | number: '1.1-1' }}★ · {{ r.priceBandLabel }}</p>
+          </div>
+        </article>
+      } @empty {
+        <p class="muted">No restaurant matches.</p>
+      }
+    </div>
+  </section>
+</div>

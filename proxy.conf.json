@@ -1,0 +1,27 @@
+{
+  "/newsapi": {
+    "target": "https://newsapi.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/newsapi": "" }
+  },
+  "/gnews": {
+    "target": "https://gnews.io",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/gnews": "" }
+  },
+  "/currents": {
+    "target": "https://api.currentsapi.services",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/currents": "" }
+  },
+  "/googlenews": {
+    "target": "https://news.google.com",
+    "secure": true,
+    "changeOrigin": true,
+    "followRedirects": true,
+    "pathRewrite": { "^/googlenews": "" }
+  }
+}
