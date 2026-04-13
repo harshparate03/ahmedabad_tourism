@@ -107,7 +107,7 @@
           "builder": "angular-cli-ghpages:deploy",
           "options": {
             "baseHref": "/ahmedabad-tourism/",
-            "repo": "https://github.com/harshparate03/ahmedabad-tourism.git"
+            "repo": "https://github.com/harshparate03/ahmedabad_tourism.git"
           }
         }
       }
