@@ -1,78 +1,102 @@
-<div class="page">
-  <h1>Admin dashboard</h1>
-  <p class="muted">Protected by <code>authGuard</code> — only authenticated users can view this page.</p>
-
-  <app-dashboard />
+<div class="page dashboard-page">
 
   @if (users.currentUser(); as u) {
-    <section class="card panel">
-      <h2>User profile (interpolation + two-way binding)</h2>
-      <p>
-        Signed in as <strong>{{ u.name }}</strong> (<span>{{ u.email }}</span>) — abbrev:
-        <strong>{{ u.name | abbreviateName }}</strong>
-      </p>
-      <div class="avatar">
-        <img [src]="u.photoUrl" alt="Profile photo" />
-      </div>
 
-      <div class="field">
-        <label for="pn">Display name</label>
-        <input id="pn" name="profileName" [(ngModel)]="profileDraft.name" />
+    <!-- Welcome -->
+    <div class="dash-welcome">
+      <div>
+        <h1 class="dash-title">Welcome back, <span class="accent">{{ u.name }}</span> 👋</h1>
+        <p class="dash-sub">{{ u.email }}</p>
       </div>
-      <div class="field">
-        <label for="ph">Phone</label>
-        <input id="ph" name="profilePhone" [(ngModel)]="profileDraft.phone" />
-      </div>
-      <div class="field">
-        <label for="ad">Address</label>
-        <textarea id="ad" name="profileAddress" rows="3" [(ngModel)]="profileDraft.address"></textarea>
-      </div>
-
-      <button type="button" class="btn btn-primary" (click)="saveProfile()">Save profile</button>
-      @if (saved) {
-        <span class="ok">Saved locally (localStorage).</span>
-      }
-    </section>
-  }
-
-  <section class="card panel">
-    <div class="row">
-      <h2>Student showcase</h2>
-      <button type="button" class="btn btn-ghost" (click)="showStudents = !showStudents">
-        {{ showStudents ? 'Hide' : 'Show' }} students
-      </button>
     </div>
 
-    @if (showStudents) {
-      <div class="grid cols-3">
-        @for (s of students; track s.id) {
-          <app-student-card [student]="s" />
-        }
-      </div>
-    } @else {
-      <p class="muted">Student list hidden — toggle uses <code>*ngIf</code>.</p>
-    }
-  </section>
+    <!-- Profile card -->
+    <section class="card profile-card">
 
-  <section class="card panel">
-    <h2>Sample products (<code>Product</code> interface)</h2>
-    <table class="table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Category</th>
-          <th>Price</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (p of products; track p.id) {
-          <tr>
-            <td>{{ p.name }}</td>
-            <td>{{ p.category }}</td>
-            <td>{{ p.price | currency : 'INR' : 'symbol-narrow' : '1.0-0' }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </section>
+      <div class="profile-top">
+        <!-- Photo -->
+        <div class="photo-wrap">
+          <img [src]="u.photoUrl" alt="Profile photo" class="profile-photo" (error)="onImgError($event)" />
+          <div class="photo-actions">
+            <label class="photo-btn upload-btn" title="Upload photo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <input type="file" accept="image/*" (change)="onPhotoChange($event)" hidden />
+            </label>
+            @if (hasCustomPhoto(u.photoUrl)) {
+              <button class="photo-btn remove-btn" title="Remove photo" (click)="removePhoto()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Identity -->
+        <div class="profile-identity">
+          <h2 class="profile-name">{{ u.name }}</h2>
+          <p class="profile-email">{{ u.email }}</p>
+          <p class="profile-meta">
+            @if (u.phone) { <span>📞 {{ u.phone }}</span> }
+            @if (u.address) { <span>📍 {{ u.address }}</span> }
+          </p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Edit form -->
+      <h3 class="section-label">Edit Profile</h3>
+      <div class="profile-form">
+        <div class="field">
+          <label for="pn">Full name</label>
+          <input id="pn" [(ngModel)]="profileDraft.name" placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="ph">Phone</label>
+          <input id="ph" [(ngModel)]="profileDraft.phone" placeholder="+91 00000 00000" />
+        </div>
+        <div class="field full">
+          <label for="ad">Address</label>
+          <textarea id="ad" rows="3" [(ngModel)]="profileDraft.address" placeholder="Your address"></textarea>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button type="button" class="btn btn-primary" (click)="saveProfile()">Save changes</button>
+        @if (saved) { <span class="save-ok">✓ Saved successfully</span> }
+      </div>
+
+    </section>
+
+    <!-- Favourite Places -->
+    <section class="card fav-card">
+      <div class="fav-header">
+        <h3 class="section-label" style="margin:0">Favourite Places</h3>
+        <a routerLink="/places" class="fav-browse">Browse places →</a>
+      </div>
+
+      @if (favPlaces.length === 0) {
+        <div class="fav-empty">
+          <p>No favourite places yet.</p>
+          <a routerLink="/places" class="btn btn-primary">Explore Places</a>
+        </div>
+      } @else {
+        <div class="fav-grid">
+          @for (p of favPlaces; track p.id) {
+            <a [routerLink]="['/places', p.id]" class="fav-item">
+              <img [src]="p.imageUrl" [alt]="p.name" class="fav-img" />
+              <div class="fav-info">
+                <span class="fav-name">{{ p.name }}</span>
+                <span class="fav-area">{{ p.area }}</span>
+              </div>
+              <button class="fav-remove" (click)="removeFav($event, p.id)" title="Remove">✕</button>
+            </a>
+          }
+        </div>
+      }
+    </section>
+
+  } @else {
+    <p class="no-user">Not logged in. <a routerLink="/login">Login</a></p>
+  }
+
 </div>

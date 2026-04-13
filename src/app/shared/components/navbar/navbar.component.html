@@ -1,7 +1,6 @@
 <header class="nav">
   <div class="nav-inner">
     <a routerLink="/home" class="brand">
-      <img [src]="isDark ? 'assets/logos/ahmdavad_2.png' : 'assets/logos/ahmdavad_1.png'" alt="Amdavad Tourism" class="brand-logo" />
       <span class="brand-mark">Amdavad</span>
       <span class="brand-sub">Tourism</span>
     </a>
@@ -15,7 +14,14 @@
       <a routerLink="/weather" routerLinkActive="active">Weather</a>
       <a routerLink="/contact" routerLinkActive="active">Contact</a>
       @if (user.isAuthenticated()) {
-        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+        <a routerLink="/admin" routerLinkActive="active" class="nav-profile-link" title="My Profile">
+          <img
+            [src]="user.currentUser()?.photoUrl || 'assets/profile.png'"
+            alt="Profile"
+            class="nav-profile-img"
+            (error)="onImgError($event)"
+          />
+        </a>
       }
     </nav>
 

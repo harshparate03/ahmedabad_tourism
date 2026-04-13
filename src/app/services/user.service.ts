@@ -33,7 +33,7 @@ export class UserService {
         password: 'College@123',
         phone: '9876543210',
         address: 'Navrangpura, Ahmedabad',
-        photoUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=demo-amdavad',
+        photoUrl: 'assets/profile.png',
       };
       this.writeUsers(users);
     }
@@ -52,7 +52,9 @@ export class UserService {
     const user: AuthUser = {
       name: row.name,
       email: row.email,
-      photoUrl: row.photoUrl,
+      photoUrl: row.photoUrl?.includes('dicebear') || row.photoUrl?.includes('ui-avatars')
+        ? 'assets/profile.png'
+        : (row.photoUrl || 'assets/profile.png'),
       phone: row.phone ?? '',
       address: row.address ?? '',
     };
@@ -76,7 +78,7 @@ export class UserService {
       password: user.password,
       phone: user.phone,
       address: user.address,
-      photoUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.email)}`,
+      photoUrl: 'assets/profile.png',
     };
     this.writeUsers(users);
     this.setSession(key, {
@@ -108,6 +110,19 @@ export class UserService {
     }
   }
 
+  updatePhoto(photoUrl: string): void {
+    const u = this.currentUser();
+    if (!u) return;
+    const next: AuthUser = { ...u, photoUrl };
+    this.currentUser.set(next);
+    const users = this.readUsers();
+    const key = u.email.toLowerCase();
+    if (users[key]) {
+      users[key] = { ...users[key], photoUrl };
+      this.writeUsers(users);
+    }
+  }
+
   private setSession(emailKey: string, user: AuthUser): void {
     localStorage.setItem(SESSION_KEY, emailKey);
     this.currentUser.set(user);
@@ -120,10 +135,13 @@ export class UserService {
       const users = this.readUsers();
       const row = users[key];
       if (!row) return null;
+      const photoUrl = row.photoUrl?.includes('dicebear') || row.photoUrl?.includes('ui-avatars')
+        ? 'assets/profile.png'
+        : (row.photoUrl || 'assets/profile.png');
       return {
         name: row.name,
         email: row.email,
-        photoUrl: row.photoUrl,
+        photoUrl,
         phone: row.phone ?? '',
         address: row.address ?? '',
       };

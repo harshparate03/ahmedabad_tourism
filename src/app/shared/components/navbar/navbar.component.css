@@ -20,52 +20,21 @@
 
 .brand {
   display: flex;
-  gap: 0.6rem;
-  align-items: center;
+  gap: 0.35rem;
+  align-items: baseline;
   text-decoration: none;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.brand-logo-wrap {
-  width: 80px;
-  height: 55px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-}
-
-.brand-logo {
-  width: 40px;
-  height: 27px;
-  object-fit: contain;
-  image-rendering: high-quality;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 0.35rem;
-  line-height: 1.15;
-}
-
 .brand-mark {
   color: var(--brand-2);
-  font-size: 1.4rem;
-  font-weight: 800;
 }
 
 .brand-sub {
   color: var(--muted);
   font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
 }
 
 .links {
@@ -116,4 +85,25 @@
   .search input {
     min-width: 160px;
   }
+}
+
+.nav-profile-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-profile-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--brand-2);
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.nav-profile-img:hover {
+  transform: scale(1.08);
+  border-color: var(--brand);
 }

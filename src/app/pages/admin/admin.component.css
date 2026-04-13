@@ -1,43 +1,115 @@
-.panel {
-  padding: 1rem;
-  margin: 1rem 0;
+.dashboard-page { max-width: 900px; }
+
+.dash-welcome { margin-bottom: 1.5rem; }
+.dash-title { font-size: 1.6rem; font-weight: 800; margin: 0; color: var(--ink); }
+.dash-title .accent { color: var(--brand-2); }
+.dash-sub { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.88rem; }
+
+/* Profile card */
+.profile-card { padding: 1.75rem; margin-top: 1.25rem; }
+
+.profile-top { display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
+
+/* Photo */
+.photo-wrap { position: relative; width: 96px; height: 96px; flex-shrink: 0; }
+
+.profile-photo {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  object-fit: cover;
+  display: block;
 }
 
-.muted {
-  color: var(--muted);
-}
-
-.avatar img {
-  width: 96px;
-  height: 96px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  margin: 0.75rem 0 1rem;
-}
-
-.row {
+.photo-actions {
+  position: absolute;
+  bottom: -10px; left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  align-items: center;
+  gap: 4px;
 }
 
-.ok {
-  margin-left: 0.75rem;
-  color: #15803d;
-  font-weight: 800;
+.photo-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: 2px solid var(--surface);
+  transition: transform 0.1s;
+}
+.photo-btn:hover { transform: scale(1.12); }
+
+.upload-btn { background: var(--brand-2); color: #fff; }
+.remove-btn { background: #ef4444; color: #fff; border: none; }
+
+/* Identity */
+.profile-identity { flex: 1; min-width: 0; padding-top: 0.25rem; }
+.profile-name { font-size: 1.3rem; font-weight: 800; margin: 0; color: var(--ink); }
+.profile-email { margin: 0.2rem 0 0.5rem; color: var(--muted); font-size: 0.88rem; }
+.profile-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+.divider { height: 1px; background: var(--border); margin: 1.75rem 0 1.25rem; }
+
+.section-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin: 0 0 1rem; }
+
+/* Form */
+.profile-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.profile-form .field { margin: 0; }
+.profile-form .field.full { grid-column: 1 / -1; }
+
+.profile-actions { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+.save-ok { color: #15803d; font-weight: 700; font-size: 0.9rem; }
+
+/* Favourites */
+.fav-card { padding: 1.5rem; margin-top: 1.25rem; }
+
+.fav-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.25rem;
 }
 
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 0.75rem;
-}
+.fav-browse { font-size: 0.85rem; color: var(--brand-2); text-decoration: none; font-weight: 600; }
+.fav-browse:hover { text-decoration: underline; }
 
-.table th,
-.table td {
-  border-bottom: 1px solid var(--border);
-  padding: 0.55rem 0.35rem;
-  text-align: left;
+.fav-empty { text-align: center; padding: 2rem 1rem; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+.fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.85rem; }
+
+.fav-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.fav-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.fav-img { width: 100%; height: 120px; object-fit: cover; display: block; }
+
+.fav-info { padding: 0.6rem 0.75rem; }
+.fav-name { font-weight: 700; font-size: 0.9rem; display: block; }
+.fav-area { font-size: 0.78rem; color: var(--muted); }
+
+.fav-remove {
+  position: absolute; top: 6px; right: 6px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.fav-remove:hover { background: #ef4444; }
+
+.no-user { color: var(--muted); text-align: center; padding: 3rem; }
+
+@media (max-width: 560px) {
+  .profile-form { grid-template-columns: 1fr; }
+  .fav-grid { grid-template-columns: 1fr 1fr; }
 }
