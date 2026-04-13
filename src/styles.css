@@ -35,6 +35,7 @@ body {
   color: var(--ink);
   background: var(--surface-2);
   line-height: 1.5;
+  position: relative;
 }
 
 img {

@@ -5,7 +5,6 @@
     }
     <div class="hero-overlay">
       <div>
-        <p class="kicker">College Angular project</p>
         <h1>{{ slides[active].title }}</h1>
         <p class="lead">{{ slides[active].subtitle }}</p>
         <div class="cta">
@@ -22,22 +21,175 @@
 </section>
 
 <section class="page grid cols-3">
-  <article class="card tile">
-    <h2>Tourist places</h2>
-    <p class="muted">Static datasets + dynamic detail routes.</p>
-    <a routerLink="/places" class="btn btn-primary">Open</a>
-  </article>
-  <article class="card tile">
-    <h2>Hotels</h2>
-    <p class="muted">Filters, currency pipe, and booking events.</p>
-    <a routerLink="/hotels" class="btn btn-primary">Open</a>
-  </article>
-  <article class="card tile">
-    <h2>Live info</h2>
-    <p class="muted">HttpClient + Observables for weather and headlines.</p>
-    <div class="row">
-      <a routerLink="/weather" class="btn btn-ghost">Weather</a>
-      <a routerLink="/news" class="btn btn-ghost">News</a>
+
+  <!-- Tourist Places tile -->
+  <article class="card feat-tile">
+    <div class="feat-img-wrap">
+      <img class="feat-img" src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Gandhi_Ashram.jpg" alt="Tourist places" />
+      <div class="feat-img-overlay"></div>
+      <span class="feat-chip feat-chip-places">🗺️ 24 Places</span>
     </div>
+    <div class="feat-body">
+      <div class="feat-header">
+        <div class="feat-icon feat-icon-places">📍</div>
+        <div>
+          <h2 class="feat-title">Tourist Places</h2>
+          <p class="feat-sub">Ahmedabad's top heritage & recreation spots</p>
+        </div>
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">Heritage</span>
+        <span class="feat-tag">Stepwells</span>
+        <span class="feat-tag">Museums</span>
+        <span class="feat-tag">Temples</span>
+      </div>
+      <div class="feat-stats">
+        <div class="feat-stat">
+          <span class="feat-stat-val">24</span>
+          <span class="feat-stat-lbl">Listings</span>
+        </div>
+        <div class="feat-stat">
+          <span class="feat-stat-val">4.8★</span>
+          <span class="feat-stat-lbl">Top rated</span>
+        </div>
+        <div class="feat-stat">
+          <span class="feat-stat-val">5</span>
+          <span class="feat-stat-lbl">Categories</span>
+        </div>
+      </div>
+    </div>
+    <a routerLink="/places" class="feat-cta feat-cta-places">
+      Explore Places
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </article>
+
+  <!-- Hotels tile -->
+  <article class="card feat-tile">
+    <div class="feat-img-wrap">
+      <img class="feat-img" src="https://upload.wikimedia.org/wikipedia/commons/0/09/Mangaldas_ni_haveli.JPG" alt="Hotels" />
+      <div class="feat-img-overlay"></div>
+      <span class="feat-chip feat-chip-hotels">🏨 12 Hotels</span>
+    </div>
+    <div class="feat-body">
+      <div class="feat-header">
+        <div class="feat-icon feat-icon-hotels">🏨</div>
+        <div>
+          <h2 class="feat-title">Hotels</h2>
+          <p class="feat-sub">From heritage havelis to luxury towers</p>
+        </div>
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">Luxury</span>
+        <span class="feat-tag">Boutique</span>
+        <span class="feat-tag">Budget</span>
+        <span class="feat-tag">Heritage</span>
+      </div>
+      <div class="feat-stats">
+        <div class="feat-stat">
+          <span class="feat-stat-val">12</span>
+          <span class="feat-stat-lbl">Hotels</span>
+        </div>
+        <div class="feat-stat">
+          <span class="feat-stat-val">₹1.9k+</span>
+          <span class="feat-stat-lbl">From/night</span>
+        </div>
+        <div class="feat-stat">
+          <span class="feat-stat-val">4.8★</span>
+          <span class="feat-stat-lbl">Top rated</span>
+        </div>
+      </div>
+    </div>
+    <a routerLink="/hotels" class="feat-cta feat-cta-hotels">
+      Browse Hotels
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </article>
+  <article class="card live-tile" [ngClass]="wxTheme()">
+
+    <!-- scene particles (no sun) -->
+    <div class="wx-scene">
+      <div class="wx-cloud wx-cloud-1"></div>
+      <div class="wx-cloud wx-cloud-2"></div>
+      @for (d of rainDrops; track d) { <div class="wx-drop" [style]="d"></div> }
+      @for (f of snowFlakes; track f) { <div class="wx-flake" [style]="f"></div> }
+      <div class="wx-lightning"></div>
+    </div>
+
+    <!-- top bar -->
+    <div class="live-header">
+      <span class="live-badge"><span class="live-dot"></span>Live</span>
+      <span class="live-title">Ahmedabad</span>
+    </div>
+
+    @if (wxLoading) {
+      <div class="live-skeleton">
+        <div class="sk sk-wide"></div><div class="sk sk-narrow"></div>
+        <div class="sk sk-wide" style="margin-top:.5rem"></div><div class="sk sk-medium"></div>
+      </div>
+    } @else {
+
+      @if (weather) {
+        <!-- weather hero row -->
+        <div class="wx-hero-block">
+          <span class="wx-big-icon">{{ wmoEmoji(weather.summary) }}</span>
+          <div class="wx-temp-group">
+            <div class="wx-big-temp">{{ weather.temperatureC | number:'1.0-0' }}<sup>°C</sup></div>
+            <div class="wx-big-desc">{{ weather.summary }}</div>
+          </div>
+        </div>
+
+        <!-- stats row -->
+        <div class="wx-stats-row">
+          <div class="wx-stat-pill">
+            <span class="wsp-icon">💧</span>
+            <span class="wsp-val">{{ weather.humidity }}%</span>
+            <span class="wsp-lbl">Humidity</span>
+          </div>
+          <div class="wx-stat-pill">
+            <span class="wsp-icon">💨</span>
+            <span class="wsp-val">{{ weather.windKmh | number:'1.0-0' }} <small>km/h</small></span>
+            <span class="wsp-lbl">Wind</span>
+          </div>
+          <div class="wx-stat-pill">
+            <span class="wsp-icon">🌡️</span>
+            <span class="wsp-val">{{ weather.dailyHigh | number:'1.0-0' }}° / {{ weather.dailyLow | number:'1.0-0' }}°</span>
+            <span class="wsp-lbl">Hi / Lo</span>
+          </div>
+        </div>
+      }
+
+      <!-- news strip -->
+      <div class="live-news-strip">
+        <div class="live-news-label">🌐 Global · Latest</div>
+        @if (newsLoading) {
+          <div class="sk sk-wide" style="height:9px"></div>
+          <div class="sk sk-medium" style="height:9px;margin-top:6px"></div>
+        } @else if (headline) {
+          <a class="live-news-link" [href]="headline.link" target="_blank" rel="noopener">
+            <p class="live-news-title">{{ headline.title }}</p>
+            <div class="live-news-meta">
+              <span class="live-news-cat-dot" [style.background]="catColor(headline.category)"></span>
+              <span class="live-news-age">{{ headline.publishedIST }} IST &middot; {{ headline.source }}</span>
+            </div>
+          </a>
+        } @else {
+          <span class="live-news-age">No headlines available.</span>
+        }
+      </div>
+    }
+
+    <!-- actions -->
+    <div class="live-actions">
+      <a routerLink="/weather" class="live-btn live-btn-wx">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/><circle cx="12" cy="12" r="4"/></svg>
+        Forecast
+      </a>
+      <a routerLink="/news" class="live-btn live-btn-news">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="18" y1="2" x2="18" y2="22"/><line x1="12" y1="7" x2="12" y2="7"/><line x1="12" y1="11" x2="12" y2="11"/></svg>
+        All News
+      </a>
+    </div>
+
   </article>
 </section>

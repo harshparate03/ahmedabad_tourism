@@ -1,4 +1,16 @@
 <app-navbar />
+<div class="watermark" [class.dark]="isDark">
+  <div class="wm-grid">
+    @for (item of items; track $index) {
+      <img
+        [src]="isDark ? 'assets/logos/ahmdavad_2.png' : 'assets/logos/ahmdavad_1.png'"
+        alt=""
+        aria-hidden="true"
+        class="wm-img"
+      />
+    }
+  </div>
+</div>
 <main class="shell">
   <router-outlet />
 </main>

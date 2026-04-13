@@ -1,3 +1,66 @@
 .shell {
   min-height: calc(100vh - 64px);
+  position: relative;
+  z-index: 1;
+}
+
+/*
+  Equal H = V = Diagonal gap  (3 cm = 113px at 96 DPI)
+  ──────────────────────────────────────────────────────
+  Image size   : 96px × 64px
+  Gap G        : 113px
+  Cell T       : 209px × 209px  (square → H gap = V gap = 113px)
+
+  Grid rotated -45deg  → the grid's H/V axes become the screen's diagonals.
+  Each image rotated  +45deg  → cancels grid rotation → image stays upright.
+
+  On screen the nearest neighbours are now at 45deg angles,
+  and their edge-to-edge distance = G = 113px in every direction. ✓
+
+  Grid layer: 200% × 200%, centered, so -45deg never reveals bare edges.
+  Cols: 22   Rows: 16   Total: 352 images
+*/
+
+.watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wm-grid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  display: grid;
+  grid-template-columns: repeat(22, 209px);
+  grid-template-rows: repeat(16, 209px);
+  gap: 0;
+  width: calc(22 * 209px);
+  height: calc(16 * 209px);
+  align-items: center;
+  justify-items: center;
+}
+
+.wm-img {
+  width: 130px;
+  height: 87px;
+  object-fit: contain;
+  display: block;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Light theme */
+.watermark .wm-img {
+  opacity: 0.07;
+  filter: grayscale(1);
+}
+
+/* Dark theme */
+.watermark.dark .wm-img {
+  opacity: 0.09;
+  filter: grayscale(1) brightness(3);
 }

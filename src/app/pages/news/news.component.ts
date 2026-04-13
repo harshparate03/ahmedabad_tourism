@@ -36,8 +36,6 @@ export class NewsComponent implements OnInit {
     this.todayIST = this.buildIST(new Date());
     setInterval(() => this.todayIST = this.buildIST(new Date()), 60000);
 
-    this.news.clearCache();
-    this.news.clearCache();
     this.news.getHeadlines().subscribe({
       next: (articles) => {
         for (const s of this.sections) {

@@ -23,9 +23,11 @@ export interface WeatherDisplay {
 
 @Injectable({ providedIn: 'root' })
 export class WeatherService {
+  private wxCache = new Map<string, { data: WeatherDisplay; time: number }>();
+  private readonly TTL = 10 * 60 * 1000; // 10 min
+
   constructor(private readonly http: HttpClient) {}
 
-  // Search city name → get coordinates → fetch weather
   getWeatherByCity(city: string): Observable<WeatherDisplay> {
     const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
     return this.http.get<GeoResult>(geoUrl).pipe(
@@ -39,17 +41,19 @@ export class WeatherService {
     );
   }
 
-  // Fetch weather by coordinates (used for GPS or city search result)
   getWeatherByCoords(lat: number, lon: number, label = 'Current Location'): Observable<WeatherDisplay> {
     return this.fetchWeather(lat, lon, label);
   }
 
-  // Default Ahmedabad
   getAhmedabadWeather(): Observable<WeatherDisplay> {
     return this.fetchWeather(23.0225, 72.5714, 'Ahmedabad, Gujarat, India');
   }
 
   private fetchWeather(lat: number, lon: number, locationName: string): Observable<WeatherDisplay> {
+    const key = `${lat},${lon}`;
+    const cached = this.wxCache.get(key);
+    if (cached && Date.now() - cached.time < this.TTL) return of(cached.data);
+
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
       `&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation` +
       `&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m` +
@@ -57,7 +61,11 @@ export class WeatherService {
       `&timezone=auto&forecast_days=8`;
 
     return this.http.get<OpenMeteoResponse>(url).pipe(
-      map(res => this.mapResponse(res, locationName)),
+      map(res => {
+        const data = this.mapResponse(res, locationName);
+        this.wxCache.set(key, { data, time: Date.now() });
+        return data;
+      }),
       catchError(() => of(this.fallback(locationName)))
     );
   }

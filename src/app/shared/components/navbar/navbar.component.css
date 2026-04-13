@@ -20,21 +20,52 @@
 
 .brand {
   display: flex;
-  gap: 0.35rem;
-  align-items: baseline;
+  gap: 0.6rem;
+  align-items: center;
   text-decoration: none;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
+.brand-logo-wrap {
+  width: 80px;
+  height: 55px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 27px;
+  object-fit: contain;
+  image-rendering: high-quality;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.35rem;
+  line-height: 1.15;
+}
+
 .brand-mark {
   color: var(--brand-2);
+  font-size: 1.4rem;
+  font-weight: 800;
 }
 
 .brand-sub {
   color: var(--muted);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .links {

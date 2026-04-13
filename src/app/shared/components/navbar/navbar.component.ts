@@ -11,8 +11,8 @@ import { UserService } from '../../../services/user.service';
   styleUrl: './navbar.component.css',
 })
 export class NavbarComponent {
-  /** Template-driven search box on navbar (two-way binding with ngModel). */
   searchText = '';
+  isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
   constructor(
     readonly user: UserService,
@@ -24,6 +24,8 @@ export class NavbarComponent {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('amdavad_theme', next);
+    this.isDark = next === 'dark';
+    window.dispatchEvent(new Event('themechange'));
   }
 
   logout(): void {

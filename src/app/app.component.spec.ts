@@ -19,7 +19,7 @@ describe('AppComponent', () => {
   it('should set the application title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('Ahmedabad Tourism');
+    expect(app.title).toEqual('Amdavad Tourism');
   });
 
   it('should render the navigation shell', () => {
